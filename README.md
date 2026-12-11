@@ -1,6 +1,6 @@
 # Materials Property ML
 
-v0.1.0 — composition-only experimental bandgap regression with pymatgen, matminer, scikit-learn and PyTorch.
+v0.1.1 — composition-only experimental bandgap regression with pymatgen, matminer, scikit-learn and PyTorch.
 
 ## Installation
 ```bash
@@ -24,7 +24,7 @@ Composition-only models cannot distinguish polymorphs or experimental conditions
 
 Maintainer: Paulo Ernesto Marchezi, PhD. See LICENSE.
 
-## Verified benchmark — 2026-12-11
+## Historical v0.1.0 verified benchmark — 2026-12-11
 
 [CI run #5](https://github.com/pauloernestom/materials-property-ml/actions/runs/48792387077): five tests passed on each of Python 3.10 and 3.12; both notebooks executed on each; full public benchmark completed and CSV artifact uploaded. CI reports 4,604 rows and 3,705 chemical systems.
 
@@ -40,3 +40,9 @@ Local workstation results supplied by the maintainer (mean ± sample SD across f
 CI independently reproduces tree and dummy metrics to reported precision. CI MLP MAE 3.149177 eV and RMSE 76.878177 eV differ from local results; local fold index 3 RMSE is 173.734993 eV. This is a serious unresolved prediction instability, not a passing scientific model benchmark. No folds excluded. Aggregate files do not establish root cause. Investigate per-row predictions, feature scaling and environment reproducibility before promoting MLP. CI success establishes execution, not model reliability.
 
 Local 500-row subset mean MAE/RMSE (eV): dummy 0.9629/1.7894, RF 0.6950/1.1488, HGB 0.7231/1.1544, MLP 0.8072/1.2179. Single subset comparison, not a formal learning curve. All metrics use custom grouped splits, not official Matbench leaderboard splits.
+
+## v0.1.1 stability upgrade
+
+The original benchmark script and legacy MLP remain available unchanged. The new script evaluates both MLP variants on identical outer folds and calibration splits. StableMLP uses group-disjoint internal early stopping, fit-only median imputation, IQR filtering, robust scaling and fixed ±8 feature clipping, AdamW, dropout, Huber loss, gradient clipping and best-checkpoint restoration. No target or prediction clipping. These are preselected safeguards, not proof of the original failure's cause. Because the original test results motivated this revision, the repeated benchmark is developmental rather than an independent final test.
+
+Run `python examples/stability_benchmark.py` (CPU) or append `--device cuda` (optional, requires CUDA-enabled PyTorch). Outputs in outputs/v011: per-row OOF predictions, worst predictions, legacy extreme-feature diagnostics, fold metrics, parity/residual PNGs and grouped learning curves (25%, 50%, 100% of fit groups). The curves reuse held-out folds for descriptive evaluation, not tuning. CPU same-seed reproducibility test included; CUDA reproducibility not guaranteed. CI executes the full benchmark and uploads outputs. Runtime results pending.
