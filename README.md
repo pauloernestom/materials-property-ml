@@ -17,9 +17,26 @@ MAGPIE elemental statistics from fractional compositions; chemical-system groups
 Uncertainty: split conformal radius from the maximum absolute residual per calibration chemical system, using the finite-sample corrected quantile. Infinite radius if too few calibration groups. Report row coverage and simultaneous group coverage. Nominal 90% coverage assumes exchangeable groups; deterministic grouped folds and distribution shift do not guarantee coverage. Intervals are not epistemic uncertainty estimates.
 
 ## Validation
-Synthetic tests and notebooks are separate from the actual public dataset benchmark. CI runs both Python 3.10 and 3.12 tests and notebooks, and a separate full public-data benchmark with CSV artifact. Results pending until the job completes. No metrics are invented.
+Synthetic tests and notebooks are separate from the actual public dataset benchmark. CI runs both Python 3.10 and 3.12 tests and notebooks, and a separate full public-data benchmark with CSV artifact. All three CI jobs passed; see verified results below.
 
 ## Limitations
 Composition-only models cannot distinguish polymorphs or experimental conditions. Chemical-system separation prevents identical compositions crossing partitions but does not guarantee independence across related chemical families or source publications. No external validation, hyperparameter search or GPU benchmark. Predictions are not constrained to nonnegative gaps.
 
 Maintainer: Paulo Ernesto Marchezi, PhD. See LICENSE.
+
+## Verified benchmark — 2026-12-11
+
+[CI run #5](https://github.com/pauloernestom/materials-property-ml/actions/runs/48792387077): five tests passed on each of Python 3.10 and 3.12; both notebooks executed on each; full public benchmark completed and CSV artifact uploaded. CI reports 4,604 rows and 3,705 chemical systems.
+
+Local workstation results supplied by the maintainer (mean ± sample SD across five folds):
+
+| Model | MAE (eV) | RMSE (eV) | Row coverage | Group coverage | Radius (eV) |
+|---|---:|---:|---:|---:|---:|
+| Dummy | 0.9760 ± 0.0363 | 1.7424 ± 0.0713 | 91.68% | 90.31% | 3.1560 |
+| RF | 0.4884 ± 0.0324 | 0.8671 ± 0.0703 | 91.57% | 90.20% | 1.4824 |
+| HGB | 0.4837 ± 0.0413 | 0.8749 ± 0.0831 | 91.40% | 89.93% | 1.4284 |
+| MLP | 1.7880 ± 2.5504 | 35.5362 ± 77.2555 | 91.53% | 90.04% | 1.6554 |
+
+CI independently reproduces tree and dummy metrics to reported precision. CI MLP MAE 3.149177 eV and RMSE 76.878177 eV differ from local results; local fold index 3 RMSE is 173.734993 eV. This is a serious unresolved prediction instability, not a passing scientific model benchmark. No folds excluded. Aggregate files do not establish root cause. Investigate per-row predictions, feature scaling and environment reproducibility before promoting MLP. CI success establishes execution, not model reliability.
+
+Local 500-row subset mean MAE/RMSE (eV): dummy 0.9629/1.7894, RF 0.6950/1.1488, HGB 0.7231/1.1544, MLP 0.8072/1.2179. Single subset comparison, not a formal learning curve. All metrics use custom grouped splits, not official Matbench leaderboard splits.
