@@ -1,0 +1,13 @@
+[build-system]
+requires=["setuptools>=68"]
+build-backend="setuptools.build_meta"
+[project]
+name="materials-property-ml"
+version="0.1.0"
+requires-python=">=3.10"
+dependencies=["numpy>=1.26,<2","pandas>=1.5,<3","scikit-learn>=1.4,<1.7","pymatgen>=2024.6,<2026","matminer>=0.9.3,<1","torch>=2.2,<3"]
+[project.optional-dependencies]
+benchmark=["matbench==0.6"]
+dev=["pytest","ipykernel","nbconvert","matplotlib"]
+[tool.setuptools.packages.find]
+where=["src"]
